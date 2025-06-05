@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Minhas Casas</title></head>
+<body>
+<h2>Minhas Casas</h2>
+<a href="/proprietario/casas/nova">Adicionar Nova Casa</a>
+<ul>
+    <li th:each="casa : ${casas}">
+        <h3 th:text="${casa.titulo}"></h3>
+        <p th:text="${casa.descricao}"></p>
+        <p>Localização: <span th:text="${casa.localizacao}"></span></p>
+        <p>Preço: <span th:text="${casa.preco}"></span> MZN</p>
+        <img th:src="@{'/uploads/' + ${casa.imagem}}" alt="Imagem da Casa" width="200"/>
+    </li>
+</ul>
+</body>
+</html>

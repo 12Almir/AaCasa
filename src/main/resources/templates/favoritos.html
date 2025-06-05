@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Casas Favoritas</title></head>
+<body>
+<h2>Minhas Casas Favoritas</h2>
+<ul>
+    <li th:each="fav : ${favoritos}">
+        <h3 th:text="${fav.casa.titulo}"></h3>
+        <p th:text="${fav.casa.descricao}"></p>
+        <p>Localização: <span th:text="${fav.casa.localizacao}"></span></p>
+        <p>Preço: <span th:text="${fav.casa.preco}"></span> MZN</p>
+        <img th:src="@{'/uploads/' + ${fav.casa.imagem}}" alt="Imagem da Casa" width="200"/>
+    </li>
+</ul>
+<a href="/cliente/casas">Voltar à lista</a>
+</body>
+</html>

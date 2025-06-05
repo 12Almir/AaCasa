@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>AACASAS - Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 0;
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 1;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .login-title span {
+            color: #0077ff;
+            text-shadow: 0 0 4px #aad4ff;
+        }
+
+        .login-icon {
+            width: 28px;
+            height: 28px;
+            fill: #0077ff;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.3rem;
+            color: #374151;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 0.7rem;
+            margin-bottom: 1.2rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            background-color: #f9fafb;
+        }
+
+        input:focus {
+            border-color: #0077ff;
+            outline: none;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(0, 119, 255, 0.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #0077ff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #005bcc;
+            transform: translateY(-1px);
+        }
+
+        .link {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            color: #0077ff;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                margin: 0 1rem;
+                padding: 2rem;
+            }
+
+            .login-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <h2 class="login-title">
+        <svg class="login-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M10.9 2A7.1 7.1 0 0 0 3.8 9.1c0 1.2.3 2.3.8 3.3L2 21.4 9.6 19a7.1 7.1 0 1 0 1.3-17zM10 14H8v-4h2v4zm6 0h-2v-4h2v4z"/>
+        </svg>
+        <span>AACASAS</span> Login
+    </h2>
+
+    <form th:action="@{/login}" method="post">
+        <label for="username">Email</label>
+        <input type="text" id="username" name="username" placeholder="Digite seu email" required />
+
+        <label for="password">Senha</label>
+        <input type="password" id="password" name="password" placeholder="Digite sua senha" required />
+
+        <button type="submit">Entrar</button>
+    </form>
+
+    <a class="link" href="/cadastro">Não tem conta? Criar agora</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Nova Casa</title></head>
+<body>
+<h2>Nova Casa</h2>
+<form th:action="@{/proprietario/casas/salvar}" th:object="${casa}" method="post" enctype="multipart/form-data">
+    Título: <input type="text" th:field="*{titulo}" /><br/>
+    Descrição: <textarea th:field="*{descricao}"></textarea><br/>
+    Localização: <input type="text" th:field="*{localizacao}" /><br/>
+    Preço: <input type="number" step="0.01" th:field="*{preco}" /><br/>
+    Imagem: <input type="file" name="imagemFile" /><br/>
+    <button type="submit">Salvar</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt">
+<head>
+    <meta charset="UTF-8" />
+    <title>AACASAS - Registro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+        body {
+          font-family: 'Inter', sans-serif;
+          margin: 0; padding: 2rem;
+          min-height: 100vh; min-width: 100vw;
+          display: flex; justify-content: center; align-items: center;
+          color: #222;
+          background-image: url(https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1350&q=80);
+          background-repeat: no-repeat;
+          background-position: center center;
+          background-attachment: fixed;
+          background-size: cover;
+          position: relative;
+        }
+
+        /* Overlay escuro para contraste */
+        body::before {
+          content: "";
+          position: fixed;
+          top: 0; left: 0; right: 0; bottom: 0;
+          background: rgba(0, 0, 0, 0.45);
+          z-index: 0;
+        }
+
+        .container {
+          background: rgba(255, 255, 255, 0.95);
+          padding: 2.5rem 3rem;
+          border-radius: 16px;
+          box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+          width: 400px;
+          position: relative;
+          z-index: 1;
+        }
+
+        h2 {
+          color: #0077ff;
+          font-weight: 700;
+          margin-bottom: 2rem;
+          text-align: center;
+          text-shadow: 0 0 5px #aad4ff;
+        }
+
+        label {
+          font-weight: 600;
+          margin-bottom: 0.5rem;
+          color: #374151;
+          display: block;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+          padding: 0.75rem;
+          border-radius: 10px;
+          border: 1px solid #cbd5e1;
+          margin-bottom: 1.4rem;
+          font-size: 1rem;
+          background-color: #f9fafb;
+          width: 100%;
+          box-sizing: border-box;
+          transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+          border-color: #0077ff;
+          outline: none;
+          background-color: white;
+          box-shadow: 0 0 8px rgba(0,119,255,0.25);
+        }
+
+        .user-type {
+          display: flex;
+          justify-content: center;
+          gap: 2rem;
+          margin-bottom: 2rem;
+        }
+
+        .user-type label {
+          font-weight: 600;
+          cursor: pointer;
+          color: #374151;
+          display: flex;
+          align-items: center;
+          gap: 0.4rem;
+          font-size: 1rem;
+        }
+
+        input[type="radio"] {
+          cursor: pointer;
+          width: 18px;
+          height: 18px;
+        }
+
+        button {
+          padding: 0.75rem;
+          background-color: #0077ff;
+          color: white;
+          font-weight: 600;
+          font-size: 1rem;
+          border: none;
+          border-radius: 10px;
+          cursor: pointer;
+          transition: background-color 0.3s ease, transform 0.15s ease;
+          width: 100%;
+        }
+
+        button:hover {
+          background-color: #005bcc;
+          transform: translateY(-2px);
+        }
+
+        /* Esconder formulário */
+        .hidden {
+          display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Cadastro AACASAS</h2>
+
+    <div class="user-type">
+        <label>
+            <input type="radio" name="tipo" value="cliente" checked />
+            Cliente
+        </label>
+        <label>
+            <input type="radio" name="tipo" value="proprietario" />
+            Proprietário
+        </label>
+    </div>
+
+    <!-- Formulário Cliente -->
+    <form id="form-cliente" th:action="@{/cadastro/cliente}" th:object="${cliente}" method="post">
+        <label for="cliente-nome">Nome</label>
+        <input type="text" id="cliente-nome" th:field="*{nome}" placeholder="Digite seu nome" required />
+
+        <label for="cliente-email">Email</label>
+        <input type="email" id="cliente-email" th:field="*{email}" placeholder="Digite seu email" required />
+
+        <label for="cliente-senha">Senha</label>
+        <input type="password" id="cliente-senha" th:field="*{senha}" placeholder="Digite sua senha" required />
+
+        <button type="submit">Cadastrar Cliente</button>
+    </form>
+
+    <!-- Formulário Proprietário -->
+    <form id="form-proprietario" th:action="@{/cadastro/proprietario}" th:object="${proprietario}" method="post" class="hidden">
+        <label for="proprietario-nome">Nome</label>
+        <input type="text" id="proprietario-nome" th:field="*{nome}" placeholder="Digite seu nome" required />
+
+        <label for="proprietario-email">Email</label>
+        <input type="email" id="proprietario-email" th:field="*{email}" placeholder="Digite seu email" required />
+
+        <label for="proprietario-senha">Senha</label>
+        <input type="password" id="proprietario-senha" th:field="*{senha}" placeholder="Digite sua senha" required />
+
+        <button type="submit">Cadastrar Proprietário</button>
+    </form>
+</div>
+
+<script>
+    const radios = document.querySelectorAll('input[name="tipo"]');
+    const formCliente = document.getElementById('form-cliente');
+    const formProprietario = document.getElementById('form-proprietario');
+
+    radios.forEach(radio => {
+      radio.addEventListener('change', () => {
+        if (radio.value === 'cliente' && radio.checked) {
+          formCliente.classList.remove('hidden');
+          formProprietario.classList.add('hidden');
+        } else if (radio.value === 'proprietario' && radio.checked) {
+          formProprietario.classList.remove('hidden');
+          formCliente.classList.add('hidden');
+        }
+      });
+    });
+</script>
+</body>
+</html>

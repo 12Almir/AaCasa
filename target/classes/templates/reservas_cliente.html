@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Minhas Reservas</title></head>
+<body>
+<h2>Minhas Reservas</h2>
+<ul>
+    <li th:each="res : ${reservas}">
+        <h3 th:text="${res.casa.titulo}"></h3>
+        <p>De: <span th:text="${res.dataInicio}"></span> até <span th:text="${res.dataFim}"></span></p>
+        <p>Status: <span th:text="${res.estado}"></span></p>
+    </li>
+</ul>
+<a href="/cliente/casas">Voltar</a>
+</body>
+</html>

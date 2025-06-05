@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Mensagens Enviadas</title></head>
+<body>
+<h2>Mensagens Enviadas</h2>
+<ul>
+    <li th:each="msg : ${mensagens}">
+        <p><strong>Para:</strong> <span th:text="${msg.destinatario.nome}"></span></p>
+        <p><strong>Casa:</strong> <span th:text="${msg.casa.titulo}"></span></p>
+        <p><strong>Mensagem:</strong> <span th:text="${msg.conteudo}"></span></p>
+        <p><em th:text="${#temporals.format(msg.dataHora, 'dd/MM/yyyy HH:mm')}"></em></p>
+        <hr/>
+    </li>
+</ul>
+</body>
+</html>

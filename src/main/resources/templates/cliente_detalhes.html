@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Detalhes da Casa</title></head>
+<body>
+<h2 th:text="${casa.titulo}"></h2>
+<img th:src="@{'/uploads/' + ${casa.imagem}}" alt="Imagem da Casa" width="400"/>
+<p><strong>Descrição:</strong> <span th:text="${casa.descricao}"></span></p>
+<p><strong>Localização:</strong> <span th:text="${casa.localizacao}"></span></p>
+<p><strong>Preço:</strong> <span th:text="${casa.preco}"></span> MZN</p>
+<a href="/cliente/casas">Voltar</a>
+
+<h3>Reservar esta Casa</h3>
+<form method="post" th:action="@{'/reservas/criar/' + ${casa.id}}">
+    Data Início: <input type="date" name="dataInicio"/><br/>
+    Data Fim: <input type="date" name="dataFim"/><br/>
+    <button type="submit">Enviar Reserva</button>
+</form>
+
+<h3>Comentários</h3>
+<form th:action="@{'/comentarios/adicionar/' + ${casa.id}}" method="post">
+    <textarea name="texto" placeholder="Escreva seu comentário aqui..." required></textarea><br/>
+    Avaliação:
+    <select name="estrelas">
+        <option value="1">★☆☆☆☆</option>
+        <option value="2">★★☆☆☆</option>
+        <option value="3">★★★☆☆</option>
+        <option value="4">★★★★☆</option>
+        <option value="5">★★★★★</option>
+    </select><br/>
+    <button type="submit">Comentar</button>
+</form>
+
+<div th:each="comentario : ${casa.comentarios}">
+    <hr/>
+    <p><strong th:text="${comentario.cliente.nome}">Nome</strong> - 
+       <span th:text="${comentario.estrelas} + ' estrelas'"></span> - 
+       <em th:text="${#temporals.format(comentario.dataHora, 'dd/MM/yyyy HH:mm')}"></em></p>
+    <p th:text="${comentario.texto}"></p>
+</div>
+
+<h3>Enviar Mensagem ao Proprietário</h3>
+<form method="post" th:action="@{'/mensagens/enviar/' + ${casa.id}}">
+    <textarea name="conteudo" required placeholder="Escreva sua mensagem aqui..."></textarea><br/>
+    <button type="submit">Enviar Mensagem</button>
+</form>
+</body>
+
+
+
+</html>

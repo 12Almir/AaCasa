@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Reservas Recebidas</title></head>
+<body>
+<h2>Reservas nas Minhas Casas</h2>
+<div th:each="casa : ${casas}">
+    <h3 th:text="${casa.titulo}"></h3>
+    <div th:each="res : ${casa.reservas}">
+        <p>Cliente: <span th:text="${res.cliente.nome}"></span></p>
+        <p>Período: <span th:text="${res.dataInicio}"></span> até <span th:text="${res.dataFim}"></span></p>
+        <p>Estado: <span th:text="${res.estado}"></span></p>
+        <form th:action="@{'/reservas/atualizar/' + ${res.id}}" method="post">
+            <button name="estado" value="APROVADA" type="submit">Aprovar</button>
+            <button name="estado" value="REJEITADA" type="submit">Rejeitar</button>
+        </form>
+        <hr/>
+    </div>
+</div>
+</body>
+</html>

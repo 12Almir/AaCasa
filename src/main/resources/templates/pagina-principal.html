@@ -1,0 +1,13 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Página Principal</title>
+</head>
+<body>
+    <h2>Bem-vindo à Página Principal</h2>
+    <p th:text="'Utilizador: ' + ${nomeUsuario}">Utilizador</p>
+    <a th:href="@{/logout}">Terminar Sessão</a>
+</body>
+</html>

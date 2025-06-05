@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Casas Disponíveis</title></head>
+<body>
+<h2>Casas para Aluguer</h2>
+
+<form method="get" th:action="@{/cliente/casas}">
+    Localização: <input type="text" name="localizacao"/>
+    Preço Mínimo: <input type="number" name="precoMin" step="0.01"/>
+    Preço Máximo: <input type="number" name="precoMax" step="0.01"/>
+    <button type="submit">Pesquisar</button>
+</form>
+
+<hr/>
+
+<div th:each="casa : ${casas}">
+    <h3><a th:href="@{'/cliente/casas/' + ${casa.id}}" th:text="${casa.titulo}"></a></h3>
+    <p th:text="${casa.descricao}"></p>
+    <p>Localização: <span th:text="${casa.localizacao}"></span></p>
+    <p>Preço: <span th:text="${casa.preco}"></span> MZN</p>
+    <img th:src="@{'/uploads/' + ${casa.imagem}}" alt="Imagem da Casa" width="200"/>
+    <hr/>
+</div>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt">
+<head>
+    <meta charset="UTF-8" />
+    <title>Painel do Proprietário</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #f0f4ff;
+            background:
+                linear-gradient(rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85)),
+                url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        header {
+            background-color: #0d47a1;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+        }
+        header h1 {
+            margin: 0;
+            font-weight: 700;
+            text-shadow: 0 0 6px #000c2e;
+        }
+        .logout {
+            color: white;
+            background-color: #0d6efd;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.5);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .logout:hover {
+            background-color: #0846c3;
+            box-shadow: 0 8px 22px rgba(8, 70, 195, 0.7);
+        }
+        nav {
+            background-color: #1565c0;
+            padding: 0.7rem 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+        nav a {
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+        nav a:hover, nav a.active {
+            background-color: #0d47a1;
+            box-shadow: 0 3px 10px rgba(13, 110, 253, 0.6);
+        }
+        main {
+            padding: 2rem;
+            max-width: 960px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            color: #0a2c81;
+            min-height: 400px;
+        }
+        main h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #0d47a1;
+            font-weight: 700;
+        }
+        .casa, .reserva {
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 3px 12px rgba(13, 110, 253, 0.25);
+            transition: transform 0.3s ease;
+            background-color: white;
+            color: #0a2c81;
+        }
+        .casa:hover, .reserva:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(13, 110, 253, 0.4);
+        }
+        .casa h3, .reserva h3 {
+            margin-top: 0;
+            color: #0d47a1;
+            font-weight: 700;
+        }
+        .casa p, .reserva p {
+            margin: 0.4rem 0;
+            font-size: 1rem;
+        }
+        .casa img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 10px;
+            margin: 1rem 0 1.2rem 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        form.remover {
+            margin-top: 0.8rem;
+        }
+        form.remover button {
+            padding: 0.6rem 1rem;
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(13, 110, 253, 0.6);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            width: 100%;
+            max-width: 180px;
+        }
+        form.remover button:hover {
+            background-color: #0846c3;
+            box-shadow: 0 6px 14px rgba(8, 70, 195, 0.8);
+        }
+        .hidden {
+            display: none;
+        }
+        @media (max-width: 650px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            main {
+                padding: 1rem;
+            }
+            .casa img {
+                max-width: 100%;
+            }
+            form.remover button {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Painel do Proprietário</h1>
+    <a class="logout" th:href="@{/logout}">Terminar Sessão</a>
+</header>
+
+<nav>
+    <a href="#" id="link-casas" class="active" onclick="showSection('casas')">Minhas Casas</a>
+    <a href="#" id="link-adicionar" onclick="showSection('adicionar')">Adicionar Casa</a>
+    <a href="#" id="link-reservas" onclick="showSection('reservas')">Reservas</a>
+</nav>
+
+<main>
+    <!-- Minhas Casas -->
+    <section id="section-casas">
+        <h2>Minhas Casas</h2>
+        <div th:each="casa : ${casas}" class="casa">
+            <h3 th:text="${casa.titulo}">Título</h3>
+            <p th:text="'Localização: ' + ${casa.localizacao}">Localização</p>
+            <p th:text="'Preço: MZN ' + ${casa.preco}">Preço</p>
+            <img th:src="@{'/imagens/' + ${casa.imagem}}" alt="Imagem da casa"/>
+
+            <form th:action="@{/proprietario/remover}" method="post" class="remover">
+                <input type="hidden" name="casaId" th:value="${casa.id}" />
+                <button type="submit">Remover Casa</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Adicionar Casa -->
+    <section id="section-adicionar" class="hidden">
+        <h2>Adicionar Casa</h2>
+        <form th:action="@{/proprietario/adicionar}" method="post" enctype="multipart/form-data">
+            <label for="titulo">Título:</label><br/>
+            <input type="text" id="titulo" name="titulo" required /><br/><br/>
+
+            <label for="localizacao">Localização:</label><br/>
+            <input type="text" id="localizacao" name="localizacao" required /><br/><br/>
+
+            <label for="preco">Preço (MZN):</label><br/>
+            <input type="number" id="preco" name="preco" required /><br/><br/>
+
+            <label for="imagem">Imagem:</label><br/>
+            <input type="file" id="imagem" name="imagem" accept="image/*" required /><br/><br/>
+
+            <button type="submit">Adicionar Casa</button>
+        </form>
+    </section>
+
+    <!-- Reservas -->
+    <section id="section-reservas" class="hidden">
+        <h2>Reservas</h2>
+        <div id="reservas-container">
+            <!-- Reservas serão adicionadas aqui via JS -->
+        </div>
+    </section>
+</main>
+
+<script>
+    // Função para alternar seções
+    function showSection(section) {
+        const sections = ['casas', 'adicionar', 'reservas'];
+        sections.forEach(s => {
+            document.getElementById('section-' + s).classList.add('hidden');
+            document.getElementById('link-' + s).classList.remove('active');
+        });
+        document.getElementById('section-' + section).classList.remove('hidden');
+        document.getElementById('link-' + section).classList.add('active');
+    }
+
+    // Simula reserva feita por cliente (exemplo simples)
+    function addReservaSimulada() {
+        const reservasContainer = document.getElementById('reservas-container');
+
+        const reserva = document.createElement('div');
+        reserva.classList.add('reserva');
+
+        reserva.innerHTML = `
+            <h3>Reserva #12345</h3>
+            <p><strong>Cliente:</strong> João Silva</p>
+            <p><strong>Casa:</strong> Apartamento Vista Mar</p>
+            <p><strong>Data da Reserva:</strong> 2025-06-05</p>
+            <p><strong>Status:</strong> Confirmada</p>
+        `;
+
+        reservasContainer.appendChild(reserva);
+    }
+
+    // Ao carregar a página, adiciona a reserva simulada
+    window.onload = function() {
+        addReservaSimulada();
+    }
+</script>
+</body>
+</html>

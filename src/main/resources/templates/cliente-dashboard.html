@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt">
+<head>
+    <meta charset="UTF-8" />
+    <title>AACASAS - Dashboard Cliente</title>
+    <style>
+        /* Fundo com imagem e overlay escuro */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #f0f4ff;
+            background:
+                linear-gradient(rgba(10, 20, 40, 0.75), rgba(10, 20, 40, 0.75)),
+                url('https://images.unsplash.com/photo-1505692794409-1a01e98f4f56?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+            background-size: cover;
+            padding: 2rem;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            color: #a9c9ff;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: 700;
+            text-shadow: 0 0 8px #000c2e;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: #c7d6ff;
+            text-shadow: 0 0 6px #000c2e;
+        }
+
+        form.filtro {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"] {
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            border: 1.5px solid #6ea0ff;
+            font-size: 1rem;
+            width: 220px;
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #0a2c81;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus {
+            outline: none;
+            border-color: #0d6efd;
+            background-color: #e7f0ff;
+        }
+
+        label {
+            display: block;
+            margin: 0.4rem 0 0.2rem;
+            color: #0d47a1;
+            font-weight: 600;
+        }
+
+        button {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            background-color: #0d6efd;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(13, 110, 253, 0.6);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0846c3;
+            box-shadow: 0 6px 14px rgba(8, 70, 195, 0.8);
+        }
+
+        .casa {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 3px 12px rgba(13, 110, 253, 0.25);
+            max-width: 420px;
+            margin-left: auto;
+            margin-right: auto;
+            transition: transform 0.3s ease;
+            color: #0a2c81;
+        }
+
+        .casa:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(13, 110, 253, 0.4);
+        }
+
+        .casa h3 {
+            margin-top: 0;
+            color: #0d47a1;
+            font-weight: 700;
+        }
+
+        .casa p {
+            margin: 0.4rem 0;
+            font-size: 1rem;
+        }
+
+        .casa img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 1rem 0 1.2rem 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .casa form {
+            margin-top: 1rem;
+        }
+
+        .casa form button {
+            width: 100%;
+            padding: 0.7rem;
+            font-size: 1.1rem;
+        }
+
+        .logout {
+            margin-top: 2.5rem;
+            display: block;
+            max-width: 200px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+            color: white;
+            background-color: #0d6efd;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.5);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .logout:hover {
+            background-color: #0846c3;
+            box-shadow: 0 8px 22px rgba(8, 70, 195, 0.7);
+        }
+
+        @media (max-width: 650px) {
+            form.filtro {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            input[type="text"],
+            input[type="number"],
+            input[type="date"] {
+                width: 90%;
+                max-width: 320px;
+                margin-bottom: 0.8rem;
+            }
+
+            .casa {
+                max-width: 95vw;
+            }
+        }
+    </style>
+</head>
+<body>
+<h2>Bem-vindo, Cliente</h2>
+<p>Filtrar casas por localização e preço:</p>
+
+<form th:action="@{/cliente/dashboard}" method="get" class="filtro">
+    <input type="text" name="localizacao" placeholder="Localização" />
+    <input type="number" name="precoMin" placeholder="Preço Mínimo" min="0" />
+    <input type="number" name="precoMax" placeholder="Preço Máximo" min="0" />
+    <button type="submit">Filtrar</button>
+</form>
+
+<div th:each="casa : ${casas}" class="casa">
+    <h3 th:text="${casa.titulo}">Título da Casa</h3>
+    <p th:text="'Localização: ' + ${casa.localizacao}">Localização da Casa</p>
+    <p th:text="'Preço: MZN ' + ${casa.preco}">Preço da Casa</p>
+    <img th:src="@{'/imagens/' + ${casa.imagem}}" alt="Imagem da casa" />
+
+    <form th:action="@{/reservas/criar/{casaId}(casaId=${casa.id})}" method="post">
+        <label th:for="'dataInicio__' + ${casa.id}">Data Início:</label>
+        <input type="date" th:id="'dataInicio__' + ${casa.id}" name="dataInicio" required />
+
+        <label th:for="'dataFim__' + ${casa.id}">Data Fim:</label>
+        <input type="date" th:id="'dataFim__' + ${casa.id}" name="dataFim" required />
+
+        <button type="submit">Reservar</button>
+    </form>
+</div>
+
+<a class="logout" th:href="@{/logout}">Terminar Sessão</a>
+</body>
+</html>

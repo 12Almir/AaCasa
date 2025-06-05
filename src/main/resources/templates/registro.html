@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Registo de Utilizador</title>
+</head>
+<body>
+<h2>Registo</h2>
+<form method="post" th:action="@{/registro}">
+    <label>Nome:</label>
+    <input type="text" name="nome" required/><br/>
+
+    <label>Email:</label>
+    <input type="email" name="email" required/><br/>
+
+    <label>Senha:</label>
+    <input type="password" name="senha" required/><br/>
+
+    <label>Tipo:</label>
+    <select name="tipo" required>
+        <option value="CLIENTE">Cliente</option>
+        <option value="PROPRIETARIO">Proprietário</option>
+    </select><br/><br/>
+
+    <button type="submit">Cadastrar</button>
+</form>
+
+<p th:if="${param.erro}" style="color: red">Email já existe. Tente outro.</p>
+
+</body>
+</html>
