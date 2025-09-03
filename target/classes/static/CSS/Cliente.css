@@ -1,0 +1,214 @@
+.carousel-item {
+  height: 75vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  }
+
+.carousel-caption {
+  background-color: transparent !important;
+  padding: 100px;
+  border-radius: 10px;
+  position: relative;
+  z-index: 2;
+  color: white;
+  max-width: 600px;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay-dark {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.section-title {
+  font-weight: 600;
+  color: #1976d2;
+}
+
+.overlay-container {
+  height: 85vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-transparent {
+  background-color: rgba(255, 255, 255, 0.0) important;
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.navbar .nav-link {
+  color: white !important;
+  transition: color 0.3s ease;
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border: none;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.navbar .nav-link:hover {
+  color: #003366 !important;
+}
+
+.navbar-scrolled {
+  background-color: White !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-scrolled .nav-link,
+.navbar-scrolled .navbar-brand {
+  color: Black !important;
+}
+
+.carousel-caption-custom {
+  position: relative;
+  z-index: 2;
+  padding: 2rem;
+  top: 70 px;
+   transform: translateY(40px);
+}
+
+.carousel-caption-custom h1,
+.carousel-caption-custom p {
+  color: #fff;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+}
+
+
+@media (max-width: 768px) {
+  .carousel-caption h1 {
+    font-size: 2rem;
+  }
+
+  .carousel-caption p {
+    font-size: 1.1rem;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .navbar-scrolled .navbar-toggler {
+    background-color: #007bff;
+    border: none;
+    border-radius: 4px;
+  }
+
+  .navbar-scrolled .navbar-toggler-icon {
+    filter: invert(100%) brightness(200%);
+  }
+}
+
+
+.navbar .btn-contato {
+  background-color:#002244;
+  color: white !important;
+  border: none;
+  padding: 8px 20px;
+  width: 12rem;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.navbar .btn-contato:hover {
+  background-color: #007bff;
+  color: white !important;
+}
+
+.card-hover:hover .icon-img{
+  opacity:0;
+}
+
+/* Título da seção */
+#seccao_casa .titulo-seccao {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #b30000; /* Vermelho carregado */
+  margin-bottom: 40px;
+}
+
+/* Layout das casas */
+.casas {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.casa {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  width: 400px;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.casa:hover {
+  transform: scale(1.03);
+}
+
+.casa img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.casa-conteudo {
+  padding: 30px;
+}
+
+/* Botão em vermelho carregado */
+.casa .btn {
+  background-color: #b30000;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.casa .btn:hover {
+  background-color: #800000;
+}
+
+
+.footer-custom {
+  background-color: #1e1e1e;
+}
+
+.footer-custom a:hover {
+  color: #e63946;
+}
+
+
+.search-bar-container {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40%;
+  z-index: 10;
+}
+
+.search-bar input:focus {
+  box-shadow: none;
+  outline: none;
+}
